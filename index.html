@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danvo — Future Is Here</title>
+<style>
+  :root{
+    --bg-outer: #a9cbe8;
+    --card-bg: #eef5fb;
+    --card-bg-2: #e4f0fa;
+    --blue-primary: #6bb4ec;
+    --blue-secondary: #bcdcf5;
+    --text-dark: #2b2f3a;
+    --text-muted: #6b7280;
+  }
+
+  *{ box-sizing: border-box; margin:0; padding:0; }
+
+  body{
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--bg-outer);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding: 40px 20px;
+  }
+
+  .card{
+    position:relative;
+    width:100%;
+    max-width:1180px;
+    background: linear-gradient(180deg, var(--card-bg) 0%, var(--card-bg-2) 100%);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow: 0 30px 60px rgba(30,60,90,0.25);
+    min-height: 620px;
+  }
+
+  /* decorative background triangle bottom-left */
+  .bg-shape{
+    position:absolute;
+    left:-40px;
+    bottom:-60px;
+    width:480px;
+    height:260px;
+    background: #dbeaf7;
+    clip-path: polygon(0% 100%, 0% 20%, 60% 100%);
+    z-index:0;
+  }
+
+  /* NAVBAR */
+  .navbar{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 32px 60px 0 60px;
+  }
+
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:1.4rem;
+    font-weight:800;
+    color: var(--text-dark);
+  }
+
+  .logo-icon{
+    width:26px;
+    height:26px;
+    background: linear-gradient(135deg,#7fc3f0,#3f8fd6);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(45deg);
+  }
+
+  .nav-links{
+    display:flex;
+    align-items:center;
+    gap:40px;
+    list-style:none;
+  }
+
+  .nav-links a{
+    text-decoration:none;
+    color: var(--text-muted);
+    font-size:0.95rem;
+    font-weight:500;
+    transition: color 0.2s ease;
+  }
+
+  .nav-links a:hover{ color: var(--text-dark); }
+
+  .signup-btn{
+    background: var(--blue-primary);
+    color:#fff;
+    border:none;
+    padding:12px 26px;
+    border-radius:22px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    box-shadow: 0 8px 18px rgba(107,180,236,0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .signup-btn:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 22px rgba(107,180,236,0.55);
+  }
+
+  /* HERO */
+  .hero{
+    position:relative;
+    z-index:2;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding: 70px 60px 60px 60px;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .hero-text{
+    max-width: 480px;
+  }
+
+  .hero-text h1{
+    font-size: 2.6rem;
+    font-weight:800;
+    line-height:1.25;
+    color: var(--text-dark);
+    margin-bottom: 22px;
+  }
+
+  .hero-text p{
+    color: var(--text-muted);
+    font-size:1rem;
+    line-height:1.7;
+    margin-bottom: 30px;
+    max-width: 420px;
+  }
+
+  .get-started{
+    background: var(--blue-primary);
+    color:#fff;
+    border:none;
+    padding:15px 34px;
+    border-radius:26px;
+    font-weight:600;
+    font-size:1rem;
+    cursor:pointer;
+    box-shadow: 0 10px 20px rgba(107,180,236,0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .get-started:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 14px 26px rgba(107,180,236,0.55);
+  }
+
+  /* HERO IMAGE AREA */
+  .hero-image-wrap{
+    position:relative;
+    width: 420px;
+    height: 420px;
+    flex-shrink:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .shape-back{
+    position:absolute;
+    top:10%;
+    left:0;
+    width:75%;
+    height:65%;
+    background: var(--blue-secondary);
+    border-radius: 24px;
+    transform: skew(-6deg);
+    z-index:1;
+  }
+
+  .shape-front{
+    position:absolute;
+    bottom:5%;
+    right:0;
+    width:80%;
+    height:75%;
+    background: var(--blue-primary);
+    border-radius: 24px;
+    transform: skew(-6deg);
+    z-index:2;
+  }
+
+  .hero-image{
+    position:relative;
+    z-index:3;
+    width: 70%;
+    height: 70%;
+    top: 20%;
+    left: 25%;
+    object-fit: cover;
+    border-radius: 24px;
+    transform: skew(-6deg);
+    /* -webkit-mask-image: linear-gradient(to bottom, black 85%, transparent 100%); */
+    mask-image: linear-gradient(to bottom, black 85%, transparent 100%);
+  }
+
+  /* dark mode toggle circle bottom-left */
+  .mode-toggle{
+    position:absolute;
+    left:60px;
+    bottom:40px;
+    width:46px;
+    height:46px;
+    background:#2b2f3a;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:3;
+    cursor:pointer;
+  }
+
+  .mode-toggle svg{
+    width:18px;
+    height:18px;
+    fill:#fff;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px){
+    .navbar{ padding: 24px 30px 0 30px; }
+    .nav-links{ display:none; }
+    .hero{ padding: 40px 30px 50px 30px; justify-content:center; text-align:center; }
+    .hero-text{ margin: 0 auto; }
+    .hero-text p{ margin-left:auto; margin-right:auto; }
+    .mode-toggle{ left:30px; }
+  }
+
+  @media (max-width: 480px){
+    .hero-text h1{ font-size:2rem;}
+    .hero-image-wrap{ width:280px; height:280px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="bg-shape"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <span class="logo-icon"></span>
+        Danvo
+      </div>
+      <ul class="nav-links">
+        <li><a href="#features">Features</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#testimonials">Testimonials</a></li>
+      </ul>
+      <button class="signup-btn">Sign Up</button>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Future Is Here,<br>Start Exploring Now.</h1>
+        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Delectus eius distinctio odit, magni magnam qui ex perferendis vitae!</p>
+        <button class="get-started">Get Started</button>
+      </div>
+
+      <div class="hero-image-wrap">
+        <div class="shape-back"></div>
+        <div class="shape-front"></div>
+        <img class="hero-image"  src="IMG_20240908_1326012_300x300.jpg" alt="">
+      </div>
+    </section>
+
+    <!-- Dark mode toggle -->
+    <div class="mode-toggle">
+      <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+    </div>
+  </div>
+
+</body>
+</html>
